@@ -416,3 +416,4 @@ LEFT JOIN Projects p
     ON e.EmpID = p.EmpID
 WHERE e.Salary > 40000
 ORDER BY e.Salary DESC;
+DROP DATABASE CompanyPractice;
