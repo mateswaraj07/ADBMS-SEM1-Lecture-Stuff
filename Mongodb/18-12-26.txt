@@ -1,0 +1,170 @@
+test> show dbs
+admin     40.00 KiB
+company  140.00 KiB
+config    36.00 KiB
+local     68.00 KiB
+test> use company
+switched to db company
+company> show collections
+Department
+Employee
+company> db.Employee.find()
+[
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e981'),
+    Id: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30021,
+    idcards: { hasPanCard: true, hasAdharCard: true },
+    DOJ: ISODate('2025-12-26T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e982'),
+    Id: 2,
+    Name: 'Arijit',
+    age: 25,
+    Salary: 30020,
+    DOJ: ISODate('2026-12-16T04:19:19.946Z')
+  },
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e983'),
+    id: 3,
+    name: 'Rita',
+    age: 15,
+    Salary: 30020,
+    idcards: { hasPanCard: true, hasAdharCard: false },
+    DOJ: ISODate('2026-12-16T04:19:19.946Z')
+  }
+]
+company> db.Employee.find({name:{$regex:'^r',$options:'i'}})
+[
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e983'),
+    id: 3,
+    name: 'Rita',
+    age: 15,
+    Salary: 30020,
+    idcards: { hasPanCard: true, hasAdharCard: false },
+    DOJ: ISODate('2026-12-16T04:19:19.946Z')
+  }
+]
+company>
+
+company> db.Employee.find({name:{$regex:'A$',$options:'i'}})
+[
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e983'),
+    id: 3,
+    name: 'Rita',
+    age: 15,
+    Salary: 30020,
+    idcards: { hasPanCard: true, hasAdharCard: false },
+    DOJ: ISODate('2026-12-16T04:19:19.946Z')
+  }
+]
+company>
+
+company>
+
+company> db.Employee.find({Name:{$regex:/a/,$options:'i'}})
+[
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e981'),
+    Id: 1,
+    Name: 'Ram',
+    Age: 30,
+    Salary: 30021,
+    idcards: { hasPanCard: true, hasAdharCard: true },
+    DOJ: ISODate('2025-12-26T00:00:00.000Z')
+  },
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e982'),
+    Id: 2,
+    Name: 'Arijit',
+    age: 25,
+    Salary: 30020,
+    DOJ: ISODate('2026-12-16T04:19:19.946Z')
+  }
+]
+company>
+
+
+company> db.Employee.find({_id:ObjectID('6b1b8b131cd3e7e879d1e981')},{Name:1,Salary:1,_id:0})
+ReferenceError: ObjectID is not defined
+company> db.Employee.find({_id:ObjectID('6b1b8b131cd3e7e879d1e981'),},{Name:1,Salary:1,_id:0})
+ReferenceError: ObjectID is not defined
+company> db.Employee.find({_id:ObjectID('6b1b8b131cd3e7e879d1e982'),},{Name:1,Salary:1,_id:0})
+ReferenceError: ObjectID is not defined
+company> //display name and salary from doc employee collection where _id col is 1. the _id feild should not be displayed.
+
+company>
+
+company>
+
+company> //display only name and salary from all docs of  employee collection. the _id feild should not be displayed.
+
+company> db.Employee.find({},{Name:1,Salary:1,_id:0})
+[
+  { Name: 'Ram', Salary: 30021 },
+  { Name: 'Arijit', Salary: 30020 },
+  { Salary: 30020 }
+]
+company>
+company> //retrieve the 3rd, 4th and 5th docs from emp collection
+
+company> db.Employee.find().skip(2).limit(3)
+[
+  {
+    _id: ObjectId('6b1b8b131cd3e7e879d1e983'),
+    id: 3,
+    name: 'Rita',
+    age: 15,
+    Salary: 30020,
+    idcards: { hasPanCard: true, hasAdharCard: false },
+    DOJ: ISODate('2026-12-16T04:19:19.946Z')
+  }
+]
+company>
+
+company> //Add a null value to salary in existing docs(ID:3 and ID:4) of the employee collection
+
+company> db.Employee.updateMany({ID:{$in:[3,4]}},{$set:{Salary:null}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+company> db.Employee.updateMany({ID:{$in:[1,2]}},{$set:{Salary:null}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+company>
+company> db.Employee.find({Salary:null})
+
+company> //Remove field having Null Values from emp collections
+
+company> db.Employee.updateMany({ID:{$in:[1,2]}},{$unset:{Salary:""}})
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 0,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+company> 
+company> //drop collection
+
+company> db.Department.drop()
+true
+company> //drop database
+
+company> // db.dropDatabase()
+
+company>
